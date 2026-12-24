@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Web Agent Workbench</title>
+<meta name="description" content="A local, fail-closed web-agent workbench for inspectable plans, mock tools, and evidence review.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div><p class="eyebrow">LOCAL · MOCK ONLY</p><h1>Open Web Agent Workbench</h1><p class="sub">把自然语言任务变成可审计的执行契约，不触碰真实内网资源。</p></div><span class="badge">FAIL-CLOSED</span></header>
+<main class="layout">
+<section class="card composer"><h2>任务输入</h2><label for="taskInput">描述一个想让 Agent 处理的任务</label><textarea id="taskInput" rows="4" placeholder="例如：检查本地实验报告是否缺少证据，并生成待复核清单"></textarea><div class="actions"><button id="planBtn">生成安全计划</button><button id="resetBtn" class="ghost">清空</button></div><p class="hint">演示只生成计划并运行本地 mock tool。不会联网、不会上传、不会执行命令。</p></section>
+<section class="card contract"><div class="section-head"><h2>任务契约</h2><span id="contractState" class="state">未生成</span></div><dl><div><dt>目标</dt><dd id="goal">—</dd></div><div><dt>允许动作</dt><dd id="allowed">—</dd></div><div><dt>禁止动作</dt><dd id="blocked">真实网络、凭据、内网写入</dd></div><div><dt>证据要求</dt><dd id="evidence">—</dd></div></dl></section>
+<section class="card plan"><div class="section-head"><h2>执行轨迹</h2><span id="traceState" class="state">等待输入</span></div><ol id="trace" class="trace"><li class="empty">输入任务后生成可复核轨迹</li></ol></section>
+<section class="card review"><div class="section-head"><h2>人工复核</h2><span id="reviewState" class="state warn">必须复核</span></div><p id="reviewText">Agent 不能代表用户确认外部影响。检查计划、工具输出和证据后，再决定是否继续。</p><div class="checks"><label><input id="checkPlan" type="checkbox"> 计划符合预期</label><label><input id="checkEvidence" type="checkbox"> 证据足够复核</label></div><button id="approveBtn" disabled>标记为已复核</button></section>
+</main><footer>Open-source demo · local static files · no credentials · no network tool</footer>
+<script src="app.js"></script>
+</body></html>
